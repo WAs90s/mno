@@ -36,7 +36,7 @@ FileETag None
 # SPA fallback for Flutter web
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /pqr/
+  RewriteBase /
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
@@ -44,4 +44,4 @@ FileETag None
 </IfModule>
 
 # Fallback when mod_rewrite is unavailable
-ErrorDocument 404 /pqr/index.html
+ErrorDocument 404 /index.html
