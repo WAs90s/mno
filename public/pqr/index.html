@@ -37,6 +37,87 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.json">
+
+  <script>
+    window.setBookingTabDot = function (enabled) {
+      let link = document.getElementById("booking-favicon");
+
+      if (!link) {
+        link = document.querySelector('link[rel~="icon"]');
+
+        if (!link) {
+          link = document.createElement("link");
+          link.rel = "icon";
+          document.head.appendChild(link);
+        }
+
+        link.id = "booking-favicon";
+        link.dataset.originalHref =
+          link.getAttribute("href") || "/favicon.png";
+      }
+
+      if (!enabled) {
+        link.href = link.dataset.originalHref;
+        return;
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 64;
+      canvas.height = 64;
+
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#6750A4";
+      ctx.beginPath();
+      ctx.roundRect(4, 4, 56, 56, 12);
+      ctx.fill();
+
+      ctx.fillStyle = "#EF3030";
+      ctx.beginPath();
+      ctx.arc(49, 15, 12, 0, Math.PI * 2);
+      ctx.fill();
+
+      link.href = canvas.toDataURL("image/png");
+    };
+
+    let bookingAudio;
+
+    window.enableBookingSound = async function () {
+      const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContextClass) return;
+
+      if (!bookingAudio) {
+        bookingAudio = new AudioContextClass();
+      }
+
+      if (bookingAudio.state !== "running") {
+        await bookingAudio.resume();
+      }
+    };
+
+    window.playBookingSound = function () {
+      if (!bookingAudio || bookingAudio.state !== "running") return;
+
+      const oscillator = bookingAudio.createOscillator();
+      const gain = bookingAudio.createGain();
+
+      oscillator.type = "sine";
+      oscillator.frequency.value = 880;
+      gain.gain.value = 0.12;
+
+      oscillator.connect(gain);
+      gain.connect(bookingAudio.destination);
+
+      oscillator.start();
+      oscillator.stop(bookingAudio.currentTime + 0.25);
+    };
+  </script>
+
+  <!-- Firebase SDK for messaging -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
   <style>
     html, body {
       margin: 0;
@@ -92,6 +173,16 @@
       el.style.maxWidth = '420px';
       el.style.lineHeight = '1.5';
     }, 45000);
+
+    // Firebase Messaging initialization for web
+    // This will be configured by Flutter's firebase_core plugin
+    window.addEventListener('load', function() {
+      // Request notification permission for web
+      if ('Notification' in window && Notification.permission === 'default') {
+        // Permission will be requested by the Flutter app
+        console.log('Notifications available, permission will be requested by app');
+      }
+    });
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
