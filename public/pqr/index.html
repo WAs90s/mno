@@ -94,6 +94,52 @@
       el.style.lineHeight = '1.5';
     }, 45000);
   </script>
+  <script>
+    // New-booking chime (called from Flutter: window.playBookingChime()).
+    // Browsers only allow sound after the user has interacted with the page,
+    // so the audio context is unlocked on the first click / key press.
+    (function () {
+      var ctx = null;
+      function getCtx() {
+        if (!ctx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return null;
+          ctx = new AC();
+        }
+        if (ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      function unlock() { getCtx(); }
+      window.addEventListener('pointerdown', unlock, { once: true });
+      window.addEventListener('keydown', unlock, { once: true });
+
+      function tone(c, freq, start, dur) {
+        var osc = c.createOscillator();
+        var gain = c.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.35, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.05);
+      }
+      window.playBookingChime = function () {
+        try {
+          var c = getCtx();
+          if (!c) return;
+          var t = c.currentTime + 0.02;
+          // Two rising notes, played twice.
+          for (var r = 0; r < 2; r++) {
+            tone(c, 880, t + r * 0.7, 0.25);
+            tone(c, 1318.5, t + r * 0.7 + 0.22, 0.35);
+          }
+        } catch (e) {}
+      };
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
