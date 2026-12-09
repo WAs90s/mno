@@ -31,13 +31,13 @@
 #loader .lj{color:${RED}!important}
 #loader .mnoL-thread{position:absolute;left:0;bottom:6vh;width:100%;height:30vh;pointer-events:none;z-index:0}
 #loader .mnoL-thread path{fill:none;stroke:${RED};stroke-width:4;stroke-linecap:round;stroke-dasharray:2600;stroke-dashoffset:2600;
-  animation:mnoDraw 2.2s ease-out .2s forwards}
+  animation:mnoDraw 1s ease-out .1s forwards}
 #loader .mnoL-l,#loader .mnoL-r{position:absolute;bottom:6vh;height:34vh;z-index:1;pointer-events:none}
-#loader .mnoL-l{left:12vw;animation:mnoInL 1.8s cubic-bezier(.25,.8,.3,1) .1s both}
-#loader .mnoL-r{right:12vw;animation:mnoInR 1.8s cubic-bezier(.25,.8,.3,1) .3s both}
+#loader .mnoL-l{left:12vw;animation:mnoInL 0.8s cubic-bezier(.25,.8,.3,1) 0s both}
+#loader .mnoL-r{right:12vw;animation:mnoInR 0.8s cubic-bezier(.25,.8,.3,1) .1s both}
 #loader .mnoL-c{height:100%;width:auto;overflow:visible}
-#loader .mnoL-l .l1,#loader .mnoL-r .l1{animation:mnoLeg .32s ease-in-out .1s 6 alternate;transform-origin:-15px 40px}
-#loader .mnoL-l .l2,#loader .mnoL-r .l2{animation:mnoLeg .32s ease-in-out .1s 6 alternate-reverse;transform-origin:15px 40px}
+#loader .mnoL-l .l1,#loader .mnoL-r .l1{animation:mnoLeg .2s ease-in-out 0s 3 alternate;transform-origin:-15px 40px}
+#loader .mnoL-l .l2,#loader .mnoL-r .l2{animation:mnoLeg .2s ease-in-out 0s 3 alternate-reverse;transform-origin:15px 40px}
 @keyframes mnoDraw{to{stroke-dashoffset:0}}
 @keyframes mnoInL{from{transform:translateX(-60vw)}to{transform:none}}
 @keyframes mnoInR{from{transform:translateX(60vw)}to{transform:none}}
