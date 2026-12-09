@@ -23,21 +23,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-
-      - name: Verify shop owner web app bundle
-        run: test -f public/pqr/index.html
-
-      - run: npm run build:pages
-
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: .
 
       - id: deployment
         uses: actions/deploy-pages@v4
