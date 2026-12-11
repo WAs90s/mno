@@ -1,6 +1,6 @@
 /* MNO art: puts the MNO illustrations on top of every 3D scene / video panel. */
 (() => {
-  const IMG = {night:"art/night-street.webp",temple:"art/temple.webp",couple:"art/real-street-group.webp",pharmacy:"art/pharmacy.webp",
+  const IMG = {night:"art/real-park-friends.webp",temple:"art/real-festive-street.webp",couple:"art/real-street-group.webp",pharmacy:"art/pharmacy.webp",
     sunset: "art/real-market.webp",
     bazaar: "art/bazaar-morning.webp",
     alert: "art/phone-walk-alert.webp",
