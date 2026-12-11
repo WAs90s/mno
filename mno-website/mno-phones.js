@@ -107,7 +107,7 @@
 
   const run = () => {
     const shot = (f) => () => `<img src="brand/screens/${f}" alt="" style="display:block;width:100%;height:100%;object-fit:cover;object-position:top">`;
-    Object.assign(screens, { s_talk: shot("talk.webp"), s_home: shot("home.webp?v=2"), s_food: shot("restaurant.webp"), s_temple: shot("temple.webp"), s_profile: shot("profile.png") });
+    Object.assign(screens, { s_talk: shot("talk.webp"), s_home: shot("home.webp?v=2"), s_food: shot("restaurant.webp"), s_temple: shot("temple.webp"), s_rewards: shot("rewards.png"), s_profile: shot("profile.png") });
     paint(document.querySelector(".ophone .scr"), "s_home");
     const ph = document.querySelectorAll(".phones .scr");
     ["s_talk", "s_food", "s_temple", "s_profile"].forEach((k, i) => paint(ph[i], k));
